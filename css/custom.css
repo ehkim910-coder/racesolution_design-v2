@@ -1,0 +1,363 @@
+/* ============================================================
+   custom.css — THOUZER 네이비 골격 재편성 (navy_corporate 벤치마크)
+   base.css(네이비 디자인시스템) 뒤에 로드.
+   딥 네이비(#020305) + 애저 블루(#278bda) 다크 시네마틱 테마로
+   THOUZER 전용 컴포넌트(히어로영상/모드카드/비전/CTA/통계/사례/
+   라인업/사양표/FAQ/문의폼/서브히어로)를 정의한다.
+   ============================================================ */
+
+/* ---------- 공통 버튼 ---------- */
+.btn{display:inline-flex;align-items:center;gap:12px;padding:15px 26px;border-radius:999px;background:var(--primary);color:#fff;font-weight:600;font-size:15px;border:1px solid var(--primary);transition:background var(--t-ui),transform var(--t-ui),box-shadow var(--t-ui);box-shadow:0 14px 30px -14px rgba(39,139,218,.7)}
+.btn:hover{background:var(--primary-deep);border-color:var(--primary-deep);transform:translateY(-2px)}
+.btn span{display:inline-flex}
+.btn--ghost{background:transparent;border-color:var(--line);color:#fff;box-shadow:none}
+.btn--ghost:hover{background:rgba(255,255,255,.06);border-color:#fff}
+.btn-row{display:flex;flex-wrap:wrap;gap:14px}
+
+/* 섹션 eyebrow (영문 Poppins 블루) */
+.sec__eyebrow{display:block;font-family:var(--en);font-weight:600;font-size:clamp(12px,1.3vw,15px);letter-spacing:.14em;text-transform:uppercase;color:var(--primary);margin-bottom:20px}
+
+/* 중앙 정렬 섹션 헤드 변형 */
+.sec--center .wrap{display:block;text-align:center}
+.sec--center .sec__head{max-width:820px;margin:0 auto clamp(40px,6vw,70px)}
+.sec--center .sec-sub{margin-left:auto;margin-right:auto}
+
+/* Challenges 서브카피: 조건 문장 → 업종 칩 → 결론 문장(카드로 연결) */
+.sec-sub__lead{color:var(--t-60);white-space:normal;word-break:keep-all}
+.sec-sub__key{margin-top:26px;color:#fff;font-weight:600;white-space:normal;word-break:keep-all}
+.sec-sub__key strong{color:var(--primary);font-weight:700}
+.sec-lead{margin-top:22px;font-size:clamp(15px,1.6vw,18px);line-height:1.8;color:var(--t-60);white-space:pre-line}
+.sec-lead strong{color:#fff;font-weight:600}
+
+/* 다크 위 살짝 밝은 교차 밴드 */
+.sec--alt{background:var(--bg-2)}
+
+/* ============================================================
+   히어로 — 영상 배경 (THOUZER)
+   ============================================================ */
+.hero__video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
+.hero__scrim{position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(2,3,5,.86) 0%,rgba(2,3,5,.5) 48%,rgba(2,3,5,.2) 100%)}
+.hero__copy{z-index:5}
+.hero__cta{margin-top:clamp(24px,3vw,38px)}
+/* 히어로 하단 스크롤 인디케이터 */
+.hero__scroll{position:absolute;left:50%;transform:translateX(-50%);bottom:26px;z-index:6;display:flex;flex-direction:column;align-items:center;gap:8px;font-family:var(--en);font-size:11px;letter-spacing:.18em;color:var(--t-60)}
+.hero__scroll i{width:1px;height:34px;background:linear-gradient(var(--primary),transparent);animation:scrolldown 1.8s ease-in-out infinite}
+@keyframes scrolldown{0%{transform:scaleY(.2);transform-origin:top;opacity:0}40%{opacity:1}100%{transform:scaleY(1);transform-origin:top;opacity:0}}
+
+/* ============================================================
+   질문/공감 카드 (WORRIES) — 다크 넘버 카드
+   ============================================================ */
+.qcards{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(16px,2vw,22px);width:100%}
+.qcard{padding:clamp(30px,3.4vw,44px) clamp(26px,3vw,36px);background:rgba(255,255,255,.03);border:1px solid var(--line-soft);border-radius:20px}
+.qcard__num{font-family:var(--en);font-weight:700;font-size:14px;letter-spacing:.14em;color:var(--primary);margin-bottom:18px}
+.qcard__q{font-size:clamp(18px,2vw,22px);font-weight:600;color:#fff;margin:0 0 14px;padding-bottom:14px;border-bottom:1px solid var(--line-soft)}
+.qcard__a{font-size:15px;line-height:1.75;color:var(--t-60);margin:0}
+.chips{display:flex;flex-wrap:wrap;gap:9px;margin-top:26px}
+.chips span{font-size:13.5px;font-weight:500;color:var(--t-70);background:rgba(255,255,255,.05);border:1px solid var(--line-soft);padding:8px 15px;border-radius:999px}
+.sec--center .chips{justify-content:center}
+
+/* ============================================================
+   모드 카드 (Business에 매핑) — 이미지 위 항상 보이는 텍스트 + 블루 hover
+   ============================================================ */
+.modecard{position:relative;display:flex;flex-direction:column;justify-content:flex-end;height:clamp(380px,46vw,520px);border-radius:var(--radius);padding:clamp(28px,3.2vw,44px);overflow:hidden;background:#0d1420 center/cover no-repeat;color:var(--t-70)}
+.modecard::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(2,3,5,.15) 0%,rgba(2,3,5,.55) 55%,rgba(2,3,5,.9) 100%);z-index:0;transition:opacity var(--t-ui)}
+.modecard::after{content:"";position:absolute;inset:0;background:var(--primary);opacity:0;transition:opacity var(--t-ui);z-index:1;mix-blend-mode:multiply}
+.modecard:hover::after{opacity:.55}
+.modecard>*{position:relative;z-index:2}
+.modecard__en{font-family:var(--en);font-weight:600;font-size:12.5px;letter-spacing:.1em;color:var(--primary);margin-bottom:12px}
+.modecard:hover .modecard__en{color:#fff}
+.modecard__tit{font-size:clamp(22px,2.4vw,30px);font-weight:700;color:#fff;margin:0 0 12px}
+.modecard__desc{font-size:14.5px;line-height:1.7;color:var(--t-70);margin:0;word-break:keep-all}
+.modecard:hover .modecard__desc{color:#fff}
+
+/* ============================================================
+   비전 밴드 — 대형 영문 헤드라인
+   ============================================================ */
+.vision{background:var(--bg);text-align:center;position:relative;overflow:hidden}
+.vision::before{content:"";position:absolute;top:0;left:50%;transform:translateX(-50%);width:min(1100px,90%);height:1px;background:linear-gradient(90deg,transparent,rgba(39,139,218,.55),transparent)}
+.vision__en{font-family:var(--en);font-weight:700;font-size:clamp(2.4rem,7vw,4.6rem);line-height:1.08;letter-spacing:-.02em;color:#fff;margin:0}
+.vision__en span{color:var(--primary)}
+.vision__copy{max-width:760px;margin:clamp(24px,3vw,34px) auto 0;font-size:clamp(15px,1.6vw,17px);line-height:2;color:var(--t-60);word-break:keep-all}
+.vision__copy strong{color:#fff;font-weight:600}
+
+/* ============================================================
+   통계 강조 (Information num 보완)
+   ============================================================ */
+.info__num .hl{color:var(--primary)}
+.info__basis{margin-top:clamp(22px,3vw,32px);font-size:13px;color:var(--t-40);text-align:left}
+
+/* ============================================================
+   CTA 밴드
+   ============================================================ */
+.cta{background:var(--bg-2);text-align:center;position:relative;overflow:hidden}
+.cta::before{content:"";position:absolute;top:0;left:50%;transform:translateX(-50%);width:min(1000px,90%);height:1px;background:linear-gradient(90deg,transparent,rgba(39,139,218,.5),transparent)}
+.cta__eyebrow{font-family:var(--en);font-weight:600;font-size:13px;letter-spacing:.24em;text-transform:uppercase;color:var(--primary);margin:0 0 18px}
+.cta__title{font-size:clamp(1.7rem,4.4vw,2.8rem);font-weight:700;line-height:1.3;color:#fff;margin:0 0 18px;letter-spacing:-.02em;word-break:keep-all}
+.cta__desc{font-size:clamp(15px,1.6vw,17px);line-height:1.75;color:var(--t-60);margin:0 auto 30px;max-width:560px;word-break:keep-all}
+.cta .btn-row{justify-content:center}
+.cta__hours{margin:22px 0 0;font-size:13px;color:var(--t-40)}
+
+/* ============================================================
+   서브페이지 히어로 (내부 페이지 상단)
+   ============================================================ */
+.subhero{position:relative;padding:calc(var(--nav-h) + clamp(70px,10vw,130px)) 0 clamp(60px,8vw,100px);text-align:center;background:var(--bg) center/cover no-repeat;overflow:hidden}
+.subhero::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(2,3,5,.7),rgba(2,3,5,.92))}
+.subhero>*{position:relative;z-index:2}
+/* 검정 로고 → 글래스 배지: 밝은 유리 패널 위에 원본 로고를 얹어 다크 배경에서 세련되게 노출 */
+.subhero__logobadge{display:inline-flex;align-items:center;justify-content:center;margin:clamp(30px,4.5vw,44px) auto 0;padding:clamp(16px,2.2vw,24px) clamp(22px,3.2vw,34px);border-radius:18px;background:rgba(255,255,255,.94);border:1px solid rgba(255,255,255,.55);box-shadow:0 24px 60px -24px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,255,255,.6);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.subhero__logo{display:block;height:clamp(56px,7.2vw,80px);width:auto}
+.subhero__eyebrow{font-family:var(--en);font-weight:600;font-size:clamp(12px,1.4vw,15px);letter-spacing:.18em;text-transform:uppercase;color:var(--primary);margin:0 0 18px}
+.subhero__title{font-family:var(--en);font-weight:700;font-size:clamp(2.4rem,7vw,4.4rem);line-height:1.05;color:#fff;margin:0;letter-spacing:-.01em}
+.subhero__sub{max-width:680px;margin:clamp(20px,3vw,28px) auto 0;font-size:clamp(15px,1.7vw,18px);line-height:1.8;color:var(--t-60);word-break:keep-all}
+
+/* 서브페이지: 네비를 항상 솔리드로 */
+body.is-sub .nav{background:var(--bg)}
+
+/* ============================================================
+   일반 콘텐츠 (텍스트 블록 / 리스트)
+   ============================================================ */
+.prose{max-width:820px;margin:0 auto;font-size:clamp(15px,1.6vw,17px);line-height:1.75;color:var(--t-70);word-break:keep-all;text-align:center}
+.prose p+p{margin-top:0}
+.prose p+p::before{content:"";display:block;width:36px;height:1px;margin:18px auto;background:var(--line)}
+.prose strong{color:#fff;font-weight:600}
+
+/* Who We Are(#about): PC 한 화면에 담기도록 세로 여백 압축
+   (메인 문구=eyebrow+타이틀 간격/폰트는 전 섹션 공통값 그대로 유지) */
+#about{padding:clamp(60px,9vw,120px) 0}
+#about .credwall{margin-top:clamp(26px,4vw,38px)}
+.tick{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.tick li{position:relative;padding-left:30px;font-size:15.5px;line-height:1.7;color:var(--t-70);word-break:keep-all}
+.tick li::before{content:"";position:absolute;left:0;top:9px;width:14px;height:9px;border-left:2px solid var(--primary);border-bottom:2px solid var(--primary);transform:rotate(-45deg)}
+.tick li strong{color:#fff}
+
+/* 3열 특징 카드 */
+.feat3{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(16px,2vw,20px)}
+.featcard{padding:clamp(30px,3vw,40px) clamp(26px,2.6vw,32px);background:rgba(255,255,255,.03);border:1px solid var(--line-soft);border-radius:18px}
+.featcard__n{display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:12px;background:rgba(39,139,218,.16);color:var(--primary);font-family:var(--en);font-weight:700;margin-bottom:18px}
+.featcard h3{margin:0 0 10px;font-size:clamp(17px,1.9vw,19px);font-weight:700;color:#fff;line-height:1.4;word-break:keep-all}
+.featcard p{margin:0;font-size:14.5px;line-height:1.75;color:var(--t-60);word-break:keep-all}
+
+/* ============================================================
+   표 (사양 / 비교) — 다크
+   ============================================================ */
+.table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:16px;border:1px solid var(--line-soft)}
+.dtable{width:100%;min-width:560px;border-collapse:separate;border-spacing:0;font-size:14.5px;background:rgba(255,255,255,.02)}
+.dtable th,.dtable td{padding:16px 18px;text-align:center;border-bottom:1px solid var(--line-soft);color:var(--t-70)}
+.dtable thead th{background:rgba(255,255,255,.05);color:#fff;font-weight:600;font-family:var(--en);letter-spacing:.02em}
+.dtable thead th.is-main{background:var(--primary);color:#fff}
+.dtable td.is-main{background:rgba(39,139,218,.12);color:#fff;font-weight:600}
+.dtable th:first-child,.dtable td:first-child{text-align:center;font-weight:600;color:#fff}
+.dtable tbody tr:last-child td{border-bottom:0}
+
+/* 라인업 3모델 카드 */
+.lineup3{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(18px,2.4vw,24px)}
+.modelcard{position:relative;padding:clamp(28px,3vw,38px) clamp(24px,2.6vw,30px);background:rgba(255,255,255,.03);border:1px solid var(--line-soft);border-radius:20px;transition:transform var(--t-ui),border-color var(--t-ui)}
+.modelcard:hover{transform:translateY(-8px);border-color:rgba(39,139,218,.5)}
+.modelcard.is-featured{border-color:var(--primary)}
+.modelcard__badge{position:absolute;top:-12px;left:clamp(24px,2.6vw,30px);background:var(--primary);color:#fff;font-family:var(--en);font-size:11.5px;font-weight:600;padding:5px 13px;border-radius:999px}
+.modelcard__img{aspect-ratio:4/3;border-radius:12px;overflow:hidden;background:#0d1420;margin-bottom:20px;display:flex;align-items:center;justify-content:center;padding:10px}
+.modelcard__img img{width:100%;height:100%;object-fit:contain}
+.modelcard__cat{font-size:clamp(19px,2vw,22px);font-weight:700;color:#fff;margin:0}
+.modelcard__model{font-family:var(--en);font-size:12.5px;font-weight:600;letter-spacing:.1em;color:var(--primary);margin:4px 0 0}
+.modelcard__specs{list-style:none;margin:18px 0 0;padding:16px 0 0;border-top:1px solid var(--line-soft);display:grid;gap:12px}
+.modelcard__specs li{display:flex;justify-content:space-between;gap:12px;font-size:14px}
+.modelcard__specs span{color:var(--t-60)}
+.modelcard__specs b{color:#fff;font-weight:600;text-align:right}
+
+/* ============================================================
+   FAQ — 다크 details/summary
+   ============================================================ */
+.faqlist{max-width:820px;margin:0 auto;display:flex;flex-direction:column;gap:12px}
+.faqitem{background:rgba(255,255,255,.03);border:1px solid var(--line-soft);border-radius:14px;overflow:hidden;transition:border-color var(--t-ui)}
+.faqitem[open]{border-color:rgba(39,139,218,.5)}
+.faqitem summary{list-style:none;cursor:pointer;padding:20px 54px 20px 24px;position:relative;font-size:clamp(15px,1.7vw,17px);font-weight:600;color:#fff;line-height:1.5;word-break:keep-all}
+.faqitem summary::-webkit-details-marker{display:none}
+.faqitem summary::after{content:"";position:absolute;right:24px;top:50%;width:10px;height:10px;border-right:2px solid var(--primary);border-bottom:2px solid var(--primary);transform:translateY(-70%) rotate(45deg);transition:transform var(--t-ui)}
+.faqitem[open] summary::after{transform:translateY(-30%) rotate(225deg)}
+.faqitem .faqa{padding:0 24px 22px}
+.faqitem .faqa p{margin:0;font-size:14.5px;line-height:1.8;color:var(--t-60);word-break:keep-all}
+
+/* ============================================================
+   로고 마퀴 (글로벌 고객사)
+   ============================================================ */
+.marquee{position:relative;overflow:hidden;margin-top:36px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
+.marquee__track{display:flex;width:max-content;gap:16px;animation:marq 45s linear infinite}
+@keyframes marq{to{transform:translateX(-50%)}}
+.marquee__cell{flex:0 0 auto;width:160px;height:88px;display:flex;align-items:center;justify-content:center;background:#fff;border-radius:14px}
+.marquee__cell img{max-width:70%;max-height:56%;object-fit:contain}
+@media (prefers-reduced-motion:reduce){.marquee__track{animation:none;flex-wrap:wrap;width:auto;justify-content:center}}
+
+/* ============================================================
+   문의 폼 (contact) — 다크 입력
+   ============================================================ */
+.formwrap{max-width:720px;margin:0 auto;background:rgba(255,255,255,.03);border:1px solid var(--line-soft);border-radius:22px;padding:clamp(28px,4vw,44px)}
+.field{margin-bottom:20px}
+.field label{display:block;font-size:14px;font-weight:600;color:#fff;margin-bottom:9px}
+.field label .req{color:var(--primary);margin-left:4px}
+.field input,.field select,.field textarea{width:100%;padding:14px 16px;background:rgba(255,255,255,.04);border:1px solid var(--line-soft);border-radius:12px;color:#fff;font:inherit;font-size:15px;transition:border-color var(--t-ui),box-shadow var(--t-ui)}
+.field input::placeholder,.field textarea::placeholder{color:rgba(255,255,255,.35)}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--primary);box-shadow:0 0 0 3px rgba(39,139,218,.18)}
+.field select option{background:#0d1420;color:#fff}
+.field textarea{min-height:130px;resize:vertical}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.form-submit{width:100%;justify-content:center;margin-top:8px;padding:17px}
+.form-note{margin:16px 0 0;font-size:12.5px;line-height:1.7;color:var(--t-40);text-align:center}
+.contact-lines{max-width:720px;margin:36px auto 0;display:flex;flex-wrap:wrap;justify-content:center;gap:12px 30px;text-align:center}
+.contact-lines a,.contact-lines span{font-size:15px;color:var(--t-70)}
+.contact-lines strong{color:#fff}
+
+/* ============================================================
+   스티키 모바일 CTA
+   ============================================================ */
+.sticky-cta{position:fixed;left:16px;right:16px;bottom:16px;z-index:800;display:none;align-items:center;justify-content:center;gap:10px;padding:16px;background:var(--primary);color:#fff;font-weight:600;font-size:15px;border-radius:14px;box-shadow:0 14px 30px -10px rgba(39,139,218,.6)}
+@media (max-width:768px){.sticky-cta{display:flex}}
+
+/* ============================================================
+   반응형 보정
+   ============================================================ */
+@media (max-width:1024px){
+  .qcards{grid-template-columns:1fr;gap:14px}
+  .feat3{grid-template-columns:1fr}
+  .lineup3{grid-template-columns:1fr}
+}
+@media (max-width:768px){
+  .form-row{grid-template-columns:1fr}
+  .hero__scroll{display:none}
+}
+
+/* ============================================================
+   크리덴셜 배지월 (company)
+   ============================================================ */
+.credwall{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:clamp(36px,5vw,54px)}
+.credbadge{display:flex;flex-direction:column;align-items:center;text-align:center;gap:14px;padding:26px 22px;background:rgba(255,255,255,.03);border:1px solid var(--line-soft);border-radius:16px}
+.credbadge__ic{display:inline-flex;align-items:center;justify-content:center;width:46px;height:46px;border-radius:13px;background:rgba(39,139,218,.16);color:var(--primary);font-size:20px}
+.credbadge p{margin:0;font-size:14px;font-weight:600;line-height:1.55;color:#fff;word-break:keep-all}
+@media (max-width:820px){.credwall{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:460px){.credwall{grid-template-columns:1fr}}
+
+/* 창업자 카드 (company) */
+.founder{display:flex;gap:clamp(22px,3vw,36px);align-items:flex-start;max-width:760px;margin:clamp(30px,4vw,44px) auto 0;padding:clamp(26px,3vw,36px);background:rgba(255,255,255,.03);border:1px solid var(--line-soft);border-radius:22px;text-align:left}
+.founder__ph{flex:0 0 clamp(130px,20vw,180px);border-radius:14px;overflow:hidden;background:#0d1420}
+.founder__ph img{width:100%;height:auto;display:block}
+.founder__name{margin:0 0 16px;padding-bottom:14px;border-bottom:1px solid var(--line-soft);font-size:18px;font-weight:700;color:#fff}
+.founder__name span{display:block;margin-top:6px;font-family:var(--en);font-size:12.5px;font-weight:500;color:var(--primary);letter-spacing:.02em}
+.founder__label{margin:16px 0 6px;font-family:var(--en);font-size:11.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--primary)}
+.founder__list{list-style:none;margin:0;padding:0;display:grid;gap:7px}
+.founder__list li{position:relative;padding-left:16px;font-size:13.5px;line-height:1.6;color:var(--t-60)}
+.founder__list li::before{content:"";position:absolute;left:2px;top:8px;width:5px;height:5px;border-radius:50%;background:var(--primary)}
+.founder__list li b{color:#fff;font-weight:600}
+@media (max-width:560px){.founder{flex-direction:column}.founder__ph{flex-basis:auto;width:160px}}
+
+/* ============================================================
+   케이스 카드 그리드 (cases)
+   ============================================================ */
+.casegrid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.casecard{display:flex;flex-direction:column;padding:clamp(26px,3vw,34px);background:rgba(255,255,255,.03);border:1px solid var(--line-soft);border-radius:18px;transition:transform var(--t-ui),border-color var(--t-ui)}
+.casecard:hover{transform:translateY(-5px);border-color:rgba(39,139,218,.5)}
+.casecard__name{margin:0 0 6px;font-size:16px;font-weight:700;color:#fff;word-break:keep-all}
+.casecard__org{margin:0 0 16px;font-family:var(--en);font-size:12.5px;color:var(--primary);letter-spacing:.02em}
+.casecard__use{margin:auto 0 0;padding-top:14px;border-top:1px solid var(--line-soft);font-size:14px;line-height:1.6;color:var(--t-60);word-break:keep-all}
+.casecard--wide{grid-column:1/-1}
+@media(max-width:820px){.casegrid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:520px){.casegrid{grid-template-columns:1fr}}
+
+/* ============================================================
+   적용 분야 카드 / 프로세스 / 체크리스트 (guide)
+   ============================================================ */
+.usecases{display:grid;grid-template-columns:repeat(2,1fr);gap:clamp(18px,2.4vw,24px)}
+.usecard{display:flex;flex-direction:column;background:rgba(255,255,255,.03);border:1px solid var(--line-soft);border-radius:20px;overflow:hidden}
+.usecard__img{aspect-ratio:16/10;background:#0d1420 center/cover no-repeat}
+.usecard__body{display:flex;flex-direction:column;flex:1;padding:clamp(26px,3vw,34px)}
+.usecard__body h3{margin:0 0 16px;font-size:clamp(18px,2vw,21px);font-weight:700;color:#fff;line-height:1.4;word-break:keep-all}
+.usecard__body ul{list-style:none;margin:0 0 18px;padding:0;display:grid;gap:8px}
+.usecard__body li{position:relative;padding-left:18px;font-size:14.5px;line-height:1.6;color:var(--t-70);word-break:keep-all}
+.usecard__body li::before{content:"";position:absolute;left:2px;top:9px;width:6px;height:6px;border-radius:50%;background:var(--primary)}
+.usecard__appeal{display:flex;align-items:center;justify-content:center;min-height:86px;margin:auto 0 0;padding:16px 20px;background:rgba(39,139,218,.1);border-left:3px solid var(--primary);border-radius:0 10px 10px 0;font-size:14px;line-height:1.7;color:#fff;word-break:keep-all;text-align:center}
+@media(max-width:768px){.usecases{grid-template-columns:1fr}}
+
+.steps{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.step{display:flex;align-items:center;gap:12px;padding:14px 22px;background:rgba(255,255,255,.03);border:1px solid var(--line-soft);border-radius:999px;font-size:14.5px;font-weight:600;color:#fff}
+.step__n{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;background:var(--primary);color:#fff;font-family:var(--en);font-size:12px}
+.steps__note{max-width:720px;margin:26px auto 0;text-align:center;font-size:13.5px;line-height:1.6;color:var(--t-60)}
+.steps__note strong{color:#fff}
+
+.checkgrid{max-width:820px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.checkitem{display:flex;align-items:center;gap:12px;padding:16px 18px;background:rgba(255,255,255,.03);border:1px solid var(--line-soft);border-radius:12px;cursor:pointer;transition:border-color var(--t-ui);position:relative}
+.checkitem:hover{border-color:rgba(39,139,218,.5)}
+.checkitem input{position:absolute;opacity:0;pointer-events:none}
+.checkbox{flex:0 0 22px;width:22px;height:22px;border-radius:6px;border:2px solid var(--line);display:flex;align-items:center;justify-content:center;color:#fff;font-size:13px;transition:all .15s}
+.checkitem input:checked+.checkbox{background:var(--primary);border-color:var(--primary)}
+.checktext{font-size:14.5px;line-height:1.5;color:var(--t-70);word-break:keep-all}
+.checkitem input:checked~.checktext{color:#fff}
+.checkresult{max-width:820px;margin:26px auto 0;text-align:center;font-size:16px;color:var(--t-70)}
+.checkresult strong{color:var(--primary);font-size:20px}
+@media(max-width:620px){.checkgrid{grid-template-columns:1fr}}
+
+/* ============================================================
+   제품 — 모드 그리드 / 영상 카드 / 제품 히어로 이미지 (product)
+   ============================================================ */
+.modegrid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(16px,2vw,22px)}
+@media(max-width:820px){.modegrid{grid-template-columns:1fr}}
+
+.vidgrid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(18px,2.4vw,24px)}
+.vidcard{background:rgba(255,255,255,.03);border:1px solid var(--line-soft);border-radius:20px;overflow:hidden}
+.vidcard__media{aspect-ratio:16/10;background:#0d1420}
+.vidcard__media video{width:100%;height:100%;object-fit:contain;display:block}
+.vidcard__body{padding:clamp(24px,2.8vw,32px)}
+.vidcard__en{font-family:var(--en);font-size:12px;font-weight:600;letter-spacing:.1em;color:var(--primary)}
+.vidcard__body h3{margin:8px 0 10px;font-size:clamp(18px,2vw,21px);font-weight:700;color:#fff}
+.vidcard__body p{margin:0;font-size:14.5px;line-height:1.7;color:var(--t-60);word-break:keep-all}
+@media(max-width:768px){.vidgrid{grid-template-columns:1fr}}
+
+.prodimg{max-width:920px;margin:clamp(30px,4vw,44px) auto 0;aspect-ratio:16/9;border-radius:20px;overflow:hidden;border:1px solid var(--line-soft)}
+.prodimg img{width:100%;height:100%;object-fit:cover;display:block}
+.modelcard__specs em{display:block;font-style:normal;font-size:11px;color:var(--t-40);margin-top:2px;font-weight:400}
+
+/* ============================================================
+   단계형 상담 폼 (contact) — form.js 규약 유지 · 다크 스타일
+   ============================================================ */
+.v2-form{max-width:720px;margin:0 auto;background:rgba(255,255,255,.03);border:1px solid var(--line-soft);border-radius:22px;padding:clamp(26px,4vw,44px)}
+.v2-form-progress{display:flex;align-items:center;gap:14px;margin-bottom:28px}
+.v2-form-progress-bar{flex:1;height:5px;border-radius:999px;background:rgba(255,255,255,.1);overflow:hidden}
+.v2-form-progress-fill{display:block;height:100%;background:var(--primary);transition:width .3s}
+.v2-form-progress-text{font-family:var(--en);font-size:13px;font-weight:600;color:var(--t-60)}
+.v2-form-progress-text [data-step-current]{color:#fff}
+.v2-form-step{border:0;margin:0;padding:0;min-inline-size:auto}
+.v2-form-step-title{font-size:clamp(18px,2.2vw,22px);font-weight:700;color:#fff;margin-bottom:22px;padding:0}
+.v2-form-step-hint{font-size:12.5px;font-weight:500;color:var(--primary);margin-left:8px}
+.v2-form-field{margin-bottom:18px}
+.v2-form-field>label{display:block;font-size:14px;font-weight:600;color:#fff;margin-bottom:9px}
+.v3-privacy-req{color:var(--primary)}
+.v2-form-field input[type=text],.v2-form-field input[type=tel],.v2-form-field input[type=email]{width:100%;padding:14px 16px;background:rgba(255,255,255,.04);border:1px solid var(--line-soft);border-radius:12px;color:#fff;font:inherit;font-size:15px;transition:border-color .25s,box-shadow .25s}
+.v2-form-field input::placeholder{color:rgba(255,255,255,.35)}
+.v2-form-field input:focus{outline:none;border-color:var(--primary);box-shadow:0 0 0 3px rgba(39,139,218,.18)}
+.v2-form-options{display:grid;gap:10px}
+.v2-form-option{display:flex;align-items:center;gap:12px;padding:14px 16px;background:rgba(255,255,255,.03);border:1px solid var(--line-soft);border-radius:12px;cursor:pointer;font-size:14.5px;color:var(--t-70);transition:border-color .2s}
+.v2-form-option:hover{border-color:rgba(39,139,218,.5)}
+.v2-form-option input{accent-color:var(--primary)}
+.v2-form-option input:checked+span{color:#fff}
+.v3-privacy-label{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:14px;color:var(--t-70)}
+.v3-privacy-label input{accent-color:var(--primary)}
+.v3-privacy-more{background:none;border:0;color:var(--primary);font-size:13px;text-decoration:underline;cursor:pointer;margin-left:auto}
+.v3-privacy-detail{margin-top:12px;padding:16px 18px;background:rgba(255,255,255,.03);border:1px solid var(--line-soft);border-radius:12px;font-size:13px;line-height:1.7;color:var(--t-60)}
+.v3-privacy-detail strong{color:#fff}
+.v3-privacy-note{color:var(--t-40);margin-top:8px}
+.v2-form-actions{margin-top:26px}
+.v2-form-actions-split{display:flex;gap:12px}
+.v2-btn{display:inline-flex;align-items:center;justify-content:center;padding:15px 26px;border-radius:999px;font-weight:600;font-size:15px;cursor:pointer;border:1px solid transparent;font-family:inherit;transition:all .25s}
+.v2-btn-primary{background:var(--primary);border-color:var(--primary);color:#fff;flex:1;box-shadow:0 14px 30px -14px rgba(39,139,218,.7)}
+.v2-btn-primary:hover{background:var(--primary-deep);border-color:var(--primary-deep)}
+.v2-btn-primary:disabled{opacity:.6;cursor:default}
+.v2-btn-outline{background:transparent;border-color:var(--line);color:#fff}
+.v2-btn-outline:hover{border-color:#fff;background:rgba(255,255,255,.06)}
+.v2-form-actions:not(.v2-form-actions-split) .v2-btn{width:100%}
+.v2-form-success{text-align:center;padding:20px 0}
+.v2-form-success h3{font-size:22px;color:#fff;margin:0 0 12px}
+.v2-form-success p{font-size:15px;line-height:1.7;color:var(--t-60);margin:0}
+.v2-form-step--error{animation:v2shake .5s}
+@keyframes v2shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.contact-info{max-width:720px;margin:36px auto 0;text-align:center;padding-top:26px;border-top:1px solid var(--line-soft)}
+.contact-info-label{font-size:13px;font-weight:600;color:var(--primary);margin:0 0 12px;letter-spacing:.02em}
+.contact-info-line{font-size:15px;color:var(--t-70);margin:0 0 6px}
+.contact-info-line strong{color:#fff}
+.contact-info-line a{color:#fff}
